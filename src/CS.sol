@@ -6,14 +6,29 @@ import {ISelfKisser} from "./Interfaces/ISelfKisser.sol";
 
 contract Chrono{
 
-  ISelfKisser immutable kisser;
-  IChronicle immutable chronicle;
+
+  IChronicle private immutable chronicle;
 
   constructor(address _kisser, address _chronicle){
-    kisser = ISelfKisser(_kisser);
+  
     chronicle = IChronicle(_chronicle);
+
+  ISelfKisser(_kisser).selfKiss(_chronicle); // no need to initialize it as state variable coz u gonna use that once only
+
 
   }
 
 
 }
+
+/*
+LEARNING
+
+
+1.ISelfKisser is used once during deployment to put our contract address onto oracles whitelist
+2.IChronicle used everytime whenever our protocol needs live market data
+
+
+
+
+ */
