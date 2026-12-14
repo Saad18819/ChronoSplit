@@ -7,9 +7,11 @@ import {ISelfKisser} from "./Interfaces/ISelfKisser.sol";
 contract Chrono{
 
   ISelfKisser immutable kisser;
+  IChronicle immutable chronicle;
 
-  constructor(address _kisser){
+  constructor(address _kisser, address _chronicle){
     kisser = ISelfKisser(_kisser);
+    chronicle = IChronicle(_chronicle);
 
   }
 
