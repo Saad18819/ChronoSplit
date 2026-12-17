@@ -1,3 +1,12 @@
+
+STEP-1
+
 1.make folder do forge init
 2. then go through the documentation of the chronicle and copy paste the interface and understand how to pass it inside the constructor
 3. Same above step with the WorldId as welll 
+
+STEP -2
+ 1. make  library folder inside the src for price converter and write down the price converter logic in it
+
+ STEP-3
+ 1.Building the Core Escrow Contract (src/CS.sol).
