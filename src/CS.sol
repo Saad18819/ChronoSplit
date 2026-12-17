@@ -3,23 +3,56 @@ pragma solidity ^0.8.19;
 
 import {IChronicle} from "./Interfaces/IChronicle.sol";
 import {ISelfKisser} from "./Interfaces/ISelfKisser.sol";
+import {IWorldID} from "./IWorldID.sol";
+import {ByteHasher} from "../helpers/ByteHasher.sol";
 
 contract Chrono{
 
+using ByteHaser for bytes;
 
   IChronicle private immutable chronicle;
+  IWorldID private immutable worldId;
+    uint256 private immutable externalNullifierHash;
+    uint256 private constant GROUP_ID = 1; // 1 = Orb-verified unique human
 
-  constructor(address _kisser, address _chronicle){
-  
+
+  constructor(address _kisser, address _chronicle , address _worldIdRouter,
+        string memory _appId,
+        string memory _actionId){
+
+// chronicle setup  
     chronicle = IChronicle(_chronicle);
+ISelfKisser(_kisser).selfKiss(_chronicle); // no need to initialize it as state variable coz u gonna use that once only
 
-  ISelfKisser(_kisser).selfKiss(_chronicle); // no need to initialize it as state variable coz u gonna use that once only
 
+// worldId setup
+worldId = IWorldID(_worldIdRouter);
+externalNullifierHash = abi.encodePacked(abi.encodePacked(_appId).hashToField(), _actionId).hashToField();
 
   }
 
+  function registerForBounty(uint256 bountyId,uint256 root,uint256 nullifierHash,uint256[8] calldata proof) external {
+        // 1. Check: block the same human from registering twice for this bounty
+        if (nullifierHashes[bountyId][nullifierHash]) {
+            revert Chrono__DuplicateNullifier();
+        }
+
+        // 2. Verify the ZK proof on-chain via World ID Router
+        worldId.verifyProof( root,GROUP_ID,abi.encodePacked(msg.sender).hashToField(),nullifierHash,externalNullifierHash,proof);
+
+// 3. Effect: mark this nullifier as used
+        nullifierHashes[bountyId][nullifierHash] = true;
+    }
+
 
 }
+
+
+
+
+
+
+
 
 /*
 LEARNING
