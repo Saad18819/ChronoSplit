@@ -5,6 +5,7 @@ import {IChronicle} from "./Interfaces/IChronicle.sol";
 import {ISelfKisser} from "./Interfaces/ISelfKisser.sol";
 import {IWorldID} from "./Interfaces/IWorldID.sol";
 import {ByteHasher} from "./helpers/ByteHasher.sol";
+import {PriceConverter} from "./library/ChroniclePriceConverter.sol";
 
 contract Chrono{
 
@@ -18,6 +19,24 @@ using ByteHasher for bytes;
     uint256 private constant GROUP_ID = 1; // 1 = Orb-verified unique human
 
     mapping(uint256 bountyId =>mapping(uint256 nullifierHash => bool)) private nullifierHashes;
+
+
+enum BountyState{
+  OPEN,
+  COMPLETED,
+  EXPIRED
+}
+
+struct Bounty{
+  address sponsor;
+  uint256 usdPayout;
+  uint256 maxContributorsAllowed;
+  uint256 contributorsPaid;
+  uint256 ethBalance;
+  uint256 deadline;
+  BountyState state;
+}
+
 
 
   constructor(address _kisser, address _chronicle , address _worldIdRouter,
@@ -35,6 +54,14 @@ externalNullifierHash = abi.encodePacked(abi.encodePacked(_appId).hashToField(),
 
   }
 
+
+
+
+
+
+
+
+// this function is part of WORLDID setup
   function registerForBounty(uint256 bountyId,uint256 root,uint256 nullifierHash,uint256[8] calldata proof) external {
         // 1. Check: block the same human from registering twice for this bounty
         if (nullifierHashes[bountyId][nullifierHash]) {
