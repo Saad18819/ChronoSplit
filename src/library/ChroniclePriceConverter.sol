@@ -8,7 +8,10 @@ library PriceConverter{
     error StalePrice_PriceConverter();
 
 function getPrice(IChronicle chronic) internal view returns(uint256 value,uint256 age){
-    return (uint256 value,uint256 age) = chronic.readWithAge();
+  //  return (uint256 value,uint256 age) = chronic.readWithAge();
+  // this is wrong coz in return u never initiate variable
+
+  return chronic.readWithAge();
     }
 
 
