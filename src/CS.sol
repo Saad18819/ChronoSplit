@@ -21,6 +21,9 @@ using ByteHasher for bytes;
     mapping(uint256 bountyId =>mapping(uint256 nullifierHash => bool)) private nullifierHashes;
 
 
+
+
+
 enum BountyState{
   OPEN,
   COMPLETED,
@@ -36,6 +39,8 @@ struct Bounty{
   uint256 deadline;
   BountyState state;
 }
+
+
 
 
 
