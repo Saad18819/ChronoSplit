@@ -17,8 +17,14 @@ using ByteHasher for bytes;
   IWorldID private immutable worldId;
     uint256 private immutable externalNullifierHash;
     uint256 private constant GROUP_ID = 1; // 1 = Orb-verified unique human
+    uint256 private constant bountyCounter; 
 
-    mapping(uint256 bountyId =>mapping(uint256 nullifierHash => bool)) private nullifierHashes;
+    mapping(uint256 bountyId => mapping(uint256 nullifierHash => bool)) private nullifierHashes;
+    mapping(uint256 bountyId => Bounty structDet) private bountyStructDeets;
+
+    //to track who registered (via World ID).
+    mapping(uint256 bountyId => mapping(uint256 contributor => bool)) private trackWorldIdRegn;
+    
 
 
 
