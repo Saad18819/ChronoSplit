@@ -3,17 +3,21 @@ pragma solidity ^0.8.19;
 
 import {IChronicle} from "./Interfaces/IChronicle.sol";
 import {ISelfKisser} from "./Interfaces/ISelfKisser.sol";
-import {IWorldID} from "./IWorldID.sol";
-import {ByteHasher} from "../helpers/ByteHasher.sol";
+import {IWorldID} from "./Interfaces/IWorldID.sol";
+import {ByteHasher} from "./helpers/ByteHasher.sol";
 
 contract Chrono{
 
-using ByteHaser for bytes;
+  error Chrono__DuplicateNullifier();
+
+using ByteHasher for bytes;
 
   IChronicle private immutable chronicle;
   IWorldID private immutable worldId;
     uint256 private immutable externalNullifierHash;
     uint256 private constant GROUP_ID = 1; // 1 = Orb-verified unique human
+
+    mapping(uint256 bountyId =>mapping(uint256 nullifierHash => bool)) private nullifierHashes;
 
 
   constructor(address _kisser, address _chronicle , address _worldIdRouter,
