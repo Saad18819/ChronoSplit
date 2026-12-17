@@ -12,6 +12,13 @@ function getPrice(IChronicle chronic) internal view returns(uint256 value,uint25
   // this is wrong coz in return u never initiate variable
 
   return chronic.readWithAge();
+  
+  /*
+  OR
+  (uint256 value,uint256 age) = chronic.readWithAge();
+  return (value , age)
+  
+   */
     }
 
 
