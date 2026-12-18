@@ -31,7 +31,7 @@ using ByteHasher for bytes;
 // claimed or not
      mapping(uint256 bountyId => mapping(uint256 contributor => bool)) private claimedOrNot;
 
-     
+
     
 
 
@@ -49,8 +49,8 @@ struct Bounty{
   address sponsor;
   uint256 usdPayout;
   uint256 maxContributorsAllowed;
-  uint256 contributorsPaid;
-  uint256 ethBalance;
+  uint256 contributorsPaid; // to track how many contributors the contract have paid
+  uint256 ethBalance; // how much eth left in the contract
   uint256 deadline;
   BountyState state;
 }
