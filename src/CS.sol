@@ -108,17 +108,17 @@ externalNullifierHash = abi.encodePacked(abi.encodePacked(_appId).hashToField(),
     }
 
 Bounty storage bounty = Bounty({
-address sponsor: usdPayoutPerContributor,
-  uint256 usdPayout: msg.value,
+address sponsor: msg.sender,
+  uint256 usdPayout:usdPayoutPerContributor,
   uint256 maxContributorsAllowed: maxContributors,
   uint256 contributorsPaid: 0,
-  uint256 ethBalance: address(this).balance
-  uint256 deadline: durationInSec,
+  uint256 ethBalance: msg.value
+  uint256 deadline: block.timestamp + durationInSec,
   BountyState state:BountyState.OPEN
-
-
-
 });
+
+
+
 
   
 
