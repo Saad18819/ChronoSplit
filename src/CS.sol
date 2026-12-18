@@ -10,6 +10,7 @@ import {PriceConverter} from "./library/ChroniclePriceConverter.sol";
 contract Chrono{
 
   error Chrono__DuplicateNullifier();
+  error CreateBounty_Failed();
 
 using ByteHasher for bytes;
 
@@ -96,6 +97,38 @@ externalNullifierHash = abi.encodePacked(abi.encodePacked(_appId).hashToField(),
 // 3. Effect: mark this nullifier as used
         nullifierHashes[bountyId][nullifierHash] = true;
     }
+
+
+
+
+   function createBounty(uint256 usdPayoutPerContributor , uint256 maxContributors,uint256 durationInSec) external payable returns(uint256 bountyId){
+    
+    if(msg.value<=0 || maxContributors==0 || durationInSec=0){
+      revert CreateBounty_Failed();
+    }
+
+Bounty storage bounty = Bounty({
+address sponsor: usdPayoutPerContributor,
+  uint256 usdPayout: msg.value,
+  uint256 maxContributorsAllowed: maxContributors,
+  uint256 contributorsPaid: 0,
+  uint256 ethBalance: address(this).balance
+  uint256 deadline: durationInSec,
+  BountyState state:BountyState.OPEN
+
+
+
+});
+
+  
+
+
+
+
+   }
+
+
+
 
 
 }
