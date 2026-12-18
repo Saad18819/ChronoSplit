@@ -24,7 +24,16 @@ using ByteHasher for bytes;
 
     //to track who registered (via World ID).
     mapping(uint256 bountyId => mapping(uint256 contributor => bool)) private trackWorldIdRegn;
+
+// to track who got approved by the sponsors
+    mapping(uint256 bountyId => mapping(uint256 contributor => bool)) private approvedBySpons;
+
+// claimed or not
+     mapping(uint256 bountyId => mapping(uint256 contributor => bool)) private claimedOrNot;
+
+     
     
+
 
 
 
@@ -53,6 +62,8 @@ struct Bounty{
   constructor(address _kisser, address _chronicle , address _worldIdRouter,
         string memory _appId,
         string memory _actionId){
+
+bountyCounter = 0;
 
 // chronicle setup  
     chronicle = IChronicle(_chronicle);
