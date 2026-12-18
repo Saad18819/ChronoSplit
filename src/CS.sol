@@ -56,7 +56,7 @@ struct Bounty{
   BountyState state;
 }
 
-
+event BountyCreated(uint256 usdPayoutPerContributor , uint256 maxContributors,uint256 durationInSec);
 
 
 
@@ -118,6 +118,7 @@ address sponsor: msg.sender,
 });
 
 
+emit BountyCreated(bounty.usdPayout,bounty.maxContributorsAllowed,bounty.deadline);
 
 
   
